@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wheel of Names</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Wheel of Names</h1>
+  <div class="actions">
+    <button id="btnQuick" title="Pick a random name without spinning" aria-label="Quick pick">🎲</button>
+    <button id="btnShare" title="Copy a shareable link to this list" aria-label="Share">🔗</button>
+    <button id="btnFull" title="Fullscreen wheel" aria-label="Fullscreen">⛶</button>
+    <button id="btnTheme" title="Switch light / dark theme" aria-label="Theme">🌓</button>
+  </div>
+</header>
+<main>
+  <section class="panel" id="entries">
+    <h2>Entries <span id="count" class="badge"></span></h2>
+    <textarea id="newName" rows="2" placeholder="Type a name, or paste a list (commas or new lines)"></textarea>
+    <div class="row"><button id="btnAdd" class="primary">Add</button><label class="btn">Import .txt / .csv<input id="file" type="file" accept=".txt,.csv" hidden></label></div>
+    <div class="row">
+      <button id="btnShuffle">Shuffle</button><button id="btnSort">Sort A–Z</button><button id="btnDedupe" title="Remove duplicate names">Dedupe</button><button id="btnUndo" title="Restore the last removed entry">Undo</button><button id="btnClear" class="danger">Clear all</button>
+    </div>
+    <p id="empty" class="muted">No names yet. Add a few above, then press Spin.</p>
+    <ul id="list"></ul>
+  </section>
+  <section class="stage" id="stage">
+    <div class="wheelwrap"><canvas id="wheel" aria-label="Spinning wheel"></canvas></div>
+    <button id="btnSpin" class="primary big">Spin</button>
+    <p class="muted">or press Space</p>
+  </section>
+  <aside class="panel">
+    <details open><summary>Settings</summary>
+      <label>Color palette <select id="palette"><option value="vivid">Vivid</option><option value="pastel">Pastel</option><option value="ocean">Ocean</option><option value="rainbow">Rainbow</option></select></label>
+      <label>Spin time: <b id="durVal"></b> s <input id="duration" type="range" min="2" max="12"></label>
+      <label class="check"><input id="removeWinner" type="checkbox"> Remove winner after each spin</label>
+      <button id="btnReset" class="danger">Reset settings</button>
+    </details>
+    <details><summary>Winner history</summary>
+      <ul id="hist"></ul>
+      <div class="row"><button id="expNames">Export names</button><button id="expHist">Export history</button><button id="clrHist" class="danger">Clear</button></div>
+    </details>
+  </aside>
+</main>
+<div id="modal" hidden><div class="card" role="dialog" aria-modal="true"><p class="muted">The winner is</p><h2 id="winName"></h2>
+  <div class="row"><button id="mAgain" class="primary">Spin again</button><button id="mRemove">Remove winner</button><button id="mClose">Close</button></div></div></div>
+<div id="toast" role="status"></div>
+<script src="js/storage.js"></script>
+<script src="js/wheel.js"></script>
+<script src="js/features.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
